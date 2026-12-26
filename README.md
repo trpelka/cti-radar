@@ -1,5 +1,3 @@
-[![tests](https://github.com/trpelka/cti-radar/actions/workflows/tests.yml/badge.svg)](https://github.com/trpelka/cti-radar/actions/workflows/tests.yml)
-
 # cti-radar
 
 Four small, testable OSINT / CTI tools built around the same discipline:
