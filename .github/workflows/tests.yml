@@ -1,0 +1,32 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 */3 * *'   # every 3 days at 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: osint-cti-toolkit (2 tests)
+        working-directory: osint-cti-toolkit
+        run: python -m unittest discover -s tests -q
+      - name: deepweb-free-radar (8 tests)
+        working-directory: deepweb-free-radar
+        run: python -m unittest discover -s tests -q
+      - name: cti-signal-radar (4 tests)
+        working-directory: cti-signal-radar
+        run: python -m unittest discover -s tests -q
+      - name: exposure-audit (2 tests)
+        working-directory: exposure-audit
+        run: python -m unittest discover -s tests -q
+
