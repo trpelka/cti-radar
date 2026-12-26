@@ -1,0 +1,318 @@
+# Multilingual CTI / advisory signal brief (draft)
+Generated (UTC): 2026-12-15T11:29:41+00:00
+
+## Scope
+- Public RSS/Atom feeds only (see sources config / built-in list).
+- **Not legal advice.** No automated publishing/outreach. Treat as leads until you verify.
+- Language coverage (declared in config): bg, da, de, en, es, fi, fr, hu, it, lt, nl, no, pl, pt, ro, ru, sk, sv, zh
+- Source groups in config: 19
+
+## Source health (recorded, not hidden)
+- CERT-EU Security Advisories: ok fetched_bytes~11383 parsed=10 kept=5 Note: Verified 2026-12-11.
+- CISA KEV (web, no stable RSS): FAIL http=403 Note: No stable RSS in tests; use web/JSON workflow manually.
+- Canadian Centre for Cyber Security — Alerts: ok fetched_bytes~141630 parsed=50 kept=5 Note: Verified 2026-12-12 (parsed).
+- Canadian Centre for Cyber Security — News: ok fetched_bytes~1221686 parsed=50 kept=5 Note: Verified 2026-12-12 (parsed).
+- The Record: ok fetched_bytes~5324 parsed=5 kept=5
+- BleepingComputer: ok fetched_bytes~12655 parsed=15 kept=5 Note: Leads; corroborate primaries.
+- Securelist (Kaspersky): ok fetched_bytes~416215 parsed=10 kept=5 Note: Vendor bias; corroborate attribution.
+- Palo Alto Unit 42: ok fetched_bytes~23586 parsed=15 kept=5
+- Microsoft Security Blog: ok fetched_bytes~427786 parsed=10 kept=5
+- Bitdefender Labs: ok fetched_bytes~19854 parsed=15 kept=5
+- Recorded Future (blog): ok fetched_bytes~491932 parsed=50 kept=5
+- JPCERT/CC (English blog): ok fetched_bytes~282386 parsed=15 kept=5
+- CERT.at (English blog): ok fetched_bytes~726230 parsed=50 kept=5
+- CERT Polska (NASK): ok fetched_bytes~60746 parsed=100 kept=5
+- Sekurak: ok fetched_bytes~17654 parsed=10 kept=5
+- Niebezpiecznik: ok fetched_bytes~159052 parsed=15 kept=5
+- Zaufana Trzecia Strona: ok fetched_bytes~145320 parsed=10 kept=5
+- CERT-FR (ANSSI): ok fetched_bytes~23103 parsed=40 kept=5
+- CERT-FR Avis: ok fetched_bytes~22902 parsed=40 kept=5
+- CERT-FR CTI/menaces: ok fetched_bytes~25751 parsed=40 kept=5
+- CERT-FR IOC: ok fetched_bytes~9831 parsed=15 kept=5
+- Sekoia.io blog: ok fetched_bytes~84008 parsed=100 kept=5
+- ZATAZ: ok fetched_bytes~17233 parsed=10 kept=5
+- CSIRT Italia (ACN): ok fetched_bytes~39239 parsed=50 kept=5
+- CERT-AGID: ok fetched_bytes~11249 parsed=10 kept=5
+- CNCS/CERT.PT — Alertas de Segurança: ok fetched_bytes~2061283 parsed=387 kept=5
+- CNCS/CERT.PT — Notícias: ok fetched_bytes~737064 parsed=235 kept=5
+- CERT.br — Novidades (news/guidance): ok fetched_bytes~13057 parsed=14 kept=5 Note: Verified 2026-12-11 (parsed).
+- INCIBE-CERT Avisos: ok fetched_bytes~144884 parsed=10 kept=5
+- INCIBE-CERT Vulnerabilidades (ES feed): ok fetched_bytes~61745 parsed=10 kept=5
+- CERT-Bund (BSI) Security Advisories (WID): ok fetched_bytes~133111 parsed=250 kept=5
+- BSI Bürger-CERT notices: ok fetched_bytes~69660 parsed=100 kept=5
+- heise Security: ok fetched_bytes~23500 parsed=20 kept=5
+- CERT-SE (Atom): ok fetched_bytes~95106 parsed=20 kept=5
+- Computer Sweden: ok fetched_bytes~98599 parsed=20 kept=5
+- NSM — Nyheter: ok fetched_bytes~5799 parsed=10 kept=5
+- digi.no: ok fetched_bytes~167694 parsed=207 kept=5
+- KraftCERT (manual — no RSS found): FAIL http=404 Note: No stable RSS in tests (2026-12-11); monitor manually.
+- SAMSIK (Styrelsen for Samfundssikkerhed): ok fetched_bytes~10731 parsed=10 kept=5
+- Version2: ok fetched_bytes~39744 parsed=50 kept=5
+- NCSC-NL Security Advisories: ok fetched_bytes~38732 parsed=25 kept=5
+- NCSC-NL Nieuws: ok fetched_bytes~313195 parsed=433 kept=5
+- DNSC: ok fetched_bytes~4347 parsed=10 kept=5
+- Bitdefender Labs (EN, Romanian roots): ok fetched_bytes~19854 parsed=15 kept=5 Note: English research; complements RO-language DNSC.
+- NCSC-FI (English feed): ok fetched_bytes~230372 parsed=296 kept=5
+- NCSC-FI news (FI/EN mixed feed): ok fetched_bytes~19308 parsed=12 kept=5 Note: Verified 2026-12-12 (parsed).
+- GovCERT.bg: ok fetched_bytes~46734 parsed=10 kept=5 Note: Verified 2026-12-11 (parsed).
+- GovCERT.bg (EN feed): ok fetched_bytes~46756 parsed=10 kept=5 Note: Verified 2026-12-12 (HTTP 200, parsed 10). Complements BG feed.
+- NKI hírek: ok fetched_bytes~13648 parsed=20 kept=5
+- NKI riasztások: ok fetched_bytes~19083 parsed=20 kept=5
+- Securelist (Kaspersky, EN/RU context): ok fetched_bytes~416215 parsed=10 kept=5 Note: Vendor; use for TTPs but corroborate attribution.
+- Habr Infosecurity (RU): ok fetched_bytes~73124 parsed=40 kept=5 Note: Leads; verify claims.
+- HKCERT Security Bulletins (EN): ok fetched_bytes~44374 parsed=20 kept=5
+- iThome (TW, general RSS): ok fetched_bytes~13957 parsed=30 kept=5 Note: Filter security manually; early signal only.
+- SK-CERT (RSS, index feed): ok fetched_bytes~10427 parsed=10 kept=5 Note: Verified 2026-12-12: HTTP 200, parsed 10 items (titles may have encoding artifacts in some views, but feed/items present).
+- NKSC (Lithuania) - news RSS (LT): ok fetched_bytes~23201 parsed=30 kept=5 Note: Verified 2026-12-12 (HTTP 200, parsed 30). Official NKSC/LRV news RSS.
+- NKSC website (manual supplement): FAIL http=403 Note: Main nksc.lt feed endpoints blocked/403 in tests; use LRV RSS for automation and site for details.
+
+## New signals (deduped since last run)
+- **[Canadian Centre for Cyber Security — Alerts]** (2026-12-14T18:21:14Z, lang=en) Progress security advisory (AV26-1265)
+  - URL: https://cyber.gc.ca/en/alerts-advisories/progress-security-advisory-av26-1265
+  - Topics: vulnerability | CVEs: - | Kind: notice
+- **[Canadian Centre for Cyber Security — Alerts]** (2026-12-14T13:25:50Z, lang=en) Red Hat security advisory (AV26-1264)
+  - URL: https://cyber.gc.ca/en/alerts-advisories/red-hat-security-advisory-av26-1264
+  - Topics: vulnerability | CVEs: CVE-2026-123146, CVE-2026-86329 | Kind: vuln-advisory
+- **[Canadian Centre for Cyber Security — Alerts]** (2026-12-14T13:18:46Z, lang=en) Dell security advisory (AV26-1263)
+  - URL: https://cyber.gc.ca/en/alerts-advisories/dell-security-advisory-av26-1263
+  - Topics: vulnerability | CVEs: - | Kind: update
+- **[The Record]** (Mon, 14 Dec 2026 20:00:00 GMT, lang=en) Kazu ransomware suspect arrested in Morocco after US, New Zealand take down infrastructure
+  - URL: https://therecord.media/ransomware-kazu-morocco-arrest
+  - Topics: ransomware | CVEs: - | Kind: notice
+- **[The Record]** (Mon, 14 Dec 2026 17:09:00 GMT, lang=en) International law enforcement maneuver takes down Akira ransomware gang
+  - URL: https://therecord.media/akira-ransomware-takedown
+  - Topics: ransomware | CVEs: - | Kind: notice
+- **[The Record]** (Mon, 14 Dec 2026 14:45:00 GMT, lang=en) Moscow film school suspends instructor after hackers expose sexual harassment allegations
+  - URL: https://therecord.media/moscow-film-school-suspens-instructor-hack-sexual-harassment
+  - Topics: incident | CVEs: - | Kind: notice
+- **[The Record]** (Mon, 14 Dec 2026 14:30:00 GMT, lang=en) EU sanctions Iranian cyber unit over fridge sabotage attacks in France
+  - URL: https://therecord.media/iran-cyberattacks-france-eu
+  - Topics: incident | CVEs: - | Kind: notice
+- **[The Record]** (Mon, 14 Dec 2026 14:24:00 GMT, lang=en) Social Security Administration cuts links to state systems
+  - URL: https://therecord.media/social-security-cuts-links-to-state-systems-unemployment
+  - Topics: incident | CVEs: - | Kind: notice
+- **[BleepingComputer]** (Tue, 15 Dec 2026 06:14:19 -0500, lang=en) Woolworths reports $180 million sales loss after cyberattacks
+  - URL: https://www.bleepingcomputer.com/news/security/woolworths-reports-180-million-sales-loss-after-cyberattacks
+  - Topics: incident | CVEs: - | Kind: notice
+- **[BleepingComputer]** (Tue, 15 Dec 2026 04:54:27 -0500, lang=en) Microsoft warns of freezes, performance issues on PCs without TPM
+  - URL: https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-performance-issues-after-november-windows-updates
+  - Topics: - | CVEs: - | Kind: notice
+- **[BleepingComputer]** (Tue, 15 Dec 2026 03:55:30 -0500, lang=en) Hackers automate NemesIIS exploitation with self-spreading malware
+  - URL: https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware
+  - Topics: vulnerability, incident | CVEs: CVE-2026-142748 | Kind: vuln-advisory
+- **[BleepingComputer]** (Tue, 15 Dec 2026 03:47:51 -0500, lang=en) Microsoft pushes emergency hotpatch for Windows startup issues
+  - URL: https://www.bleepingcomputer.com/news/microsoft/microsoft-releases-out-of-band-hotpatch-to-fix-windows-startup-issues
+  - Topics: - | CVEs: - | Kind: notice
+- **[BleepingComputer]** (Tue, 15 Dec 2026 02:29:12 -0500, lang=en) Barnes & Noble discloses data breach exposing customer info
+  - URL: https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info
+  - Topics: data-breach | CVEs: - | Kind: notice
+- **[Securelist (Kaspersky)]** (Tue, 15 Dec 2026 08:48:06 +0000, lang=en) Tracking Silver Fox in Belarus: from messenger phishing to ValleyRAT
+  - URL: https://securelist.com/tr/valleyrat-targets-belarus/122281
+  - Topics: phishing, incident | CVEs: - | Kind: notice
+- **[Securelist (Kaspersky)]** (Mon, 14 Dec 2026 10:00:49 +0000, lang=en) The cloud’s External layer: how pentesters cross the first trust boundary
+  - URL: https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280
+  - Topics: vulnerability, incident | CVEs: - | Kind: notice
+- **[Palo Alto Unit 42]** (Mon, 14 Dec 2026 23:00:26 +0000, lang=en) Booba Project: A New Extortion Group Targeting Healthcare
+  - URL: https://unit42.paloaltonetworks.com/booba-project-extortion
+  - Topics: - | CVEs: - | Kind: notice
+- **[Microsoft Security Blog]** (Mon, 14 Dec 2026 18:45:07 +0000, lang=en) Agentic offensive framework used in software supply chain attack affecting hundreds
+  - URL: https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds
+  - Topics: supply-chain, incident | CVEs: - | Kind: notice
+- **[JPCERT/CC (English blog)]** (2026-12-14T06:30:00Z, lang=en) Challenges in Developing a Long-Term Response to AI-Assisted Cyber Attacks: Lessons from Tracking Attack Infrastructure
+  - URL: https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html
+  - Topics: incident | CVEs: - | Kind: notice
+- **[CERT Polska (NASK)]** (Tue, 15 Dec 2026 11:55:00 +0100, lang=pl) Podatność w oprogramowaniu djangorestframework-datatables
+  - URL: https://cert.pl/posts/2026/12/CVE-2026-127144
+  - Topics: vulnerability | CVEs: CVE-2026-127144 | Kind: vuln-advisory
+- **[CERT Polska (NASK)]** (Mon, 14 Dec 2026 12:00:00 +0100, lang=pl) „U nas to się nie wydarzy”. Najdroższe założenie w cyberbezpieczeństwie
+  - URL: https://cert.pl/posts/2026/12/poradnik-ransomware
+  - Topics: ransomware | CVEs: - | Kind: notice
+- **[Sekurak]** (Tue, 15 Dec 2026 10:08:13 +0000, lang=pl) ARTEX – hakerzy na autopilocie. Jak agenty AI piszą exploity, wynoszą sekrety i czy jesteśmy w stanie je zatrzymać? [WYWIAD]
+  - URL: https://sekurak.pl/artex-hakerzy-na-autopilocie-jak-agenty-ai-pisza-exploity-wynosza-sekrety-i-czy-jestesmy-w-stanie-je-zatrzymac-wywiad
+  - Topics: - | CVEs: - | Kind: notice
+- **[Sekurak]** (Tue, 15 Dec 2026 05:10:32 +0000, lang=pl) Anthropic wprowadza ograniczenia w zakresie kryptoanalizy dla modeli Opus, Fable i Mythos
+  - URL: https://sekurak.pl/anthropic-wprowadza-ograniczenia-w-zakresie-kryptoanalizy-dla-modeli-opus-fable-i-mythos
+  - Topics: - | CVEs: - | Kind: notice
+- **[Sekurak]** (Sun, 13 Dec 2026 21:41:40 +0000, lang=pl) Gry komputerowe uratują świat ;-) Badacze przetestowali sprytny sposób na zamulanie cyberataków prowadzonych z wykorzystaniem AI.
+  - URL: https://sekurak.pl/gry-komputerowe-uratuja-swiat-badacze-przetestowali-sprytny-sposob-na-zamulanie-cyberatakow-prowadzonych-z-wykorzystaniem-ai
+  - Topics: - | CVEs: - | Kind: notice
+- **[CERT-FR (ANSSI)]** (Wed, 09 Dec 2026 00:00:00 +0000, lang=fr) Multiples vulnérabilités dans Curl (09 décembre 2026)
+  - URL: https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1707
+  - Topics: - | CVEs: - | Kind: notice
+- **[ZATAZ]** (Tue, 15 Dec 2026 10:41:15 +0000, lang=fr) NIS2 et fuites de données : ce que change le texte
+  - URL: https://www.zataz.com/nis2-et-fuites-de-donnees-ce-que-change-le-texte
+  - Topics: - | CVEs: - | Kind: notice
+- **[ZATAZ]** (Tue, 15 Dec 2026 10:16:54 +0000, lang=fr) Une vidéo pornographique publiée sur l’ENT d’un collège
+  - URL: https://www.zataz.com/ecole-outil-video
+  - Topics: - | CVEs: - | Kind: notice
+- **[ZATAZ]** (Mon, 14 Dec 2026 17:44:50 +0000, lang=fr) Rançongiciel Akira, une opération vise ses hébergeurs
+  - URL: https://www.zataz.com/rancongiciel-akira-une-operation-vise-ses-hebergeurs
+  - Topics: - | CVEs: - | Kind: notice
+- **[ZATAZ]** (Mon, 14 Dec 2026 14:01:04 +0000, lang=fr) Main Square d’Arras, gare aux arnaques
+  - URL: https://www.zataz.com/main-square-darras-gare-aux-arnaques
+  - Topics: - | CVEs: - | Kind: notice
+- **[ZATAZ]** (Mon, 14 Dec 2026 13:18:49 +0000, lang=fr) Réseaux sociaux avant 15 ans : le projet français relancé
+  - URL: https://www.zataz.com/reseaux-sociaux-avant-15-ans-le-projet-francais-relance
+  - Topics: - | CVEs: - | Kind: notice
+- **[CSIRT Italia (ACN)]** (Tue, 15 Dec 2026 10:44:21 GMT, lang=it) Risolte vulnerabilità in MIT Kerberos
+  - URL: https://www.acn.gov.it/portale/w/risolte-vulnerabilita-in-mit-kerberos
+  - Topics: vulnerability | CVEs: - | Kind: notice
+- **[CSIRT Italia (ACN)]** (Tue, 15 Dec 2026 10:19:10 GMT, lang=it) Risolte vulnerabilità in Apache Airflow e OFBiz
+  - URL: https://www.acn.gov.it/portale/w/risolte-vulnerabilita-in-apache-airflow-e-ofbiz
+  - Topics: vulnerability | CVEs: - | Kind: notice
+- **[CSIRT Italia (ACN)]** (Tue, 15 Dec 2026 09:37:36 GMT, lang=it) Risolte vulnerabilità in Trellix HX Console
+  - URL: https://www.acn.gov.it/portale/w/risolte-vulnerabilita-in-trellix-hx-console
+  - Topics: vulnerability | CVEs: - | Kind: notice
+- **[CSIRT Italia (ACN)]** (Mon, 14 Dec 2026 15:12:53 GMT, lang=it) Vite: rilevato sfruttamento in rete della CVE-2026-140097
+  - URL: https://www.acn.gov.it/portale/w/vite-rilevato-sfruttamento-in-rete-della-cve-2026-140097
+  - Topics: vulnerability | CVEs: CVE-2026-140097 | Kind: vuln-advisory
+- **[CSIRT Italia (ACN)]** (Mon, 14 Dec 2026 11:04:18 GMT, lang=it) Rilevata vulnerabilità in Vim
+  - URL: https://www.acn.gov.it/portale/w/rilevata-vulnerabilita-in-vim-2
+  - Topics: vulnerability | CVEs: - | Kind: notice
+- **[INCIBE-CERT Avisos]** (Tue, 15 Dec 2026 08:46:58 +0000, lang=es) Múltiples vulnerabilidades en Clibo Manager de Quantico Web
+  - URL: https://www.incibe.es/incibe-cert/alerta-temprana/avisos/multiples-vulnerabilidades-en-clibo-manager-de-quantico-web
+  - Topics: vulnerability | CVEs: CVE-2026-133722, CVE-2026-133724, CVE-2026-133723, CVE-2026-133725, CVE-2026-133726 | Kind: vuln-advisory
+- **[INCIBE-CERT Avisos]** (Tue, 15 Dec 2026 08:16:00 +0000, lang=es) Divulgación de información confidencial en la API de Kubysoft
+  - URL: https://www.incibe.es/incibe-cert/alerta-temprana/avisos/divulgacion-de-informacion-confidencial-en-la-api-de-kubysoft
+  - Topics: vulnerability | CVEs: CVE-2026-132146 | Kind: vuln-advisory
+- **[INCIBE-CERT Avisos]** (Mon, 14 Dec 2026 08:33:17 +0000, lang=es) Múltiples vulnerabilidades en el módulo de NACEX para PrestaShop
+  - URL: https://www.incibe.es/incibe-cert/alerta-temprana/avisos/multiples-vulnerabilidades-en-el-modulo-de-nacex-para-prestashop
+  - Topics: vulnerability | CVEs: CVE-2026-144899, CVE-2026-144897 | Kind: vuln-advisory
+- **[INCIBE-CERT Avisos]** (Mon, 14 Dec 2026 08:26:59 +0000, lang=es) Múltiples vulnerabilidades en NetScaler Console de Citrix
+  - URL: https://www.incibe.es/incibe-cert/alerta-temprana/avisos/multiples-vulnerabilidades-en-netscaler-console-de-citrix
+  - Topics: vulnerability | CVEs: CVE-2026-141122 | Kind: vuln-advisory
+- **[INCIBE-CERT Avisos]** (Mon, 14 Dec 2026 08:26:58 +0000, lang=es) Inyección de código en Vault de Autodesk
+  - URL: https://www.incibe.es/incibe-cert/alerta-temprana/avisos/inyeccion-de-codigo-en-vault-de-autodesk
+  - Topics: vulnerability | CVEs: - | Kind: alert
+- **[INCIBE-CERT Vulnerabilidades (ES feed)]** (Tue, 15 Dec 2026 02:17:53 +0000, lang=es) CVE-2026-151464
+  - URL: https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-151464
+  - Topics: vulnerability, incident | CVEs: CVE-2026-151464 | Kind: vuln-advisory
+- **[INCIBE-CERT Vulnerabilidades (ES feed)]** (Tue, 15 Dec 2026 02:17:53 +0000, lang=es) CVE-2026-151470
+  - URL: https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-151470
+  - Topics: vulnerability, incident | CVEs: CVE-2026-151470 | Kind: vuln-advisory
+- **[INCIBE-CERT Vulnerabilidades (ES feed)]** (Tue, 15 Dec 2026 02:17:52 +0000, lang=es) CVE-2026-138338
+  - URL: https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-138338
+  - Topics: vulnerability, incident | CVEs: CVE-2026-138338 | Kind: vuln-advisory
+- **[INCIBE-CERT Vulnerabilidades (ES feed)]** (Tue, 15 Dec 2026 02:17:52 +0000, lang=es) CVE-2026-151456
+  - URL: https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-151456
+  - Topics: vulnerability, incident | CVEs: CVE-2026-151456 | Kind: vuln-advisory
+- **[INCIBE-CERT Vulnerabilidades (ES feed)]** (Tue, 15 Dec 2026 02:17:52 +0000, lang=es) CVE-2026-151457
+  - URL: https://www.incibe.es/incibe-cert/alerta-temprana/vulnerabilidades/cve-2026-151457
+  - Topics: vulnerability, incident | CVEs: CVE-2026-151457 | Kind: vuln-advisory
+- **[CERT-Bund (BSI) Security Advisories (WID)]** (Tue, 15 Dec 2026 11:05:48 GMT, lang=de) [UPDATE] [mittel] vllm: Mehrere Schwachstellen ermöglichen Denial of Service
+  - URL: https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-4861
+  - Topics: - | CVEs: - | Kind: update
+- **[CERT-Bund (BSI) Security Advisories (WID)]** (Tue, 15 Dec 2026 11:05:47 GMT, lang=de) [UPDATE] [mittel] Apache CXF: Mehrere Schwachstellen
+  - URL: https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5246
+  - Topics: - | CVEs: - | Kind: update
+- **[CERT-Bund (BSI) Security Advisories (WID)]** (Tue, 15 Dec 2026 11:05:47 GMT, lang=de) [UPDATE] [UNGEPATCHT] [niedrig] phpMyAdmin: Schwachstelle ermöglicht Cross-Site Scripting
+  - URL: https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5249
+  - Topics: - | CVEs: - | Kind: update
+- **[CERT-Bund (BSI) Security Advisories (WID)]** (Tue, 15 Dec 2026 11:05:47 GMT, lang=de) [UPDATE] [hoch] ImageMagick: Mehrere Schwachstellen
+  - URL: https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5257
+  - Topics: - | CVEs: - | Kind: update
+- **[CERT-Bund (BSI) Security Advisories (WID)]** (Tue, 15 Dec 2026 11:05:46 GMT, lang=de) [UPDATE] [hoch] Red Hat Enterprise Linux (libdbus): Schwachstelle ermöglicht Privilegieneskalation
+  - URL: https://wid.cert-bund.de/portal/wid/securityadvisory?name=WID-SEC-2026-5258
+  - Topics: - | CVEs: - | Kind: update
+- **[BSI Bürger-CERT notices]** (Tue, 15 Dec 2026 10:20:48 GMT, lang=de) Apple iOS, iPadOS, macOS und Safari: Mehrere Schwachstellen
+  - URL: https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=6d3e8140-1603-4c96-8428-333041c5aad0
+  - Topics: - | CVEs: - | Kind: notice
+- **[BSI Bürger-CERT notices]** (Mon, 14 Dec 2026 12:00:48 GMT, lang=de) Microsoft AutoUpdate (MAU): Schwachstelle ermöglicht Privilegieneskalation
+  - URL: https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=a7004e9e-6589-44a2-b1b4-08fc82de0984
+  - Topics: - | CVEs: - | Kind: notice
+- **[BSI Bürger-CERT notices]** (Mon, 14 Dec 2026 12:00:48 GMT, lang=de) Microsoft Windows und Windows Server: Schwachstelle ermöglicht Privilegieneskalation
+  - URL: https://wid.cert-bund.de/portal/wid/buergercert/details?uuid=1b320a01-a1fa-4a6a-b768-5f2a32989d23
+  - Topics: - | CVEs: - | Kind: notice
+- **[heise Security]** (2026-12-15T09:56:00.000Z, lang=de) Angreifer fälschten über 100 Marken durch Exchange-Online-Spoofing-Lücke
+  - URL: https://www.heise.de/news/Angreifer-faelschten-ueber-100-Marken-durch-Exchange-Online-Spoofing-Luecke-11561019.html
+  - Topics: phishing | CVEs: - | Kind: notice
+- **[heise Security]** (2026-12-15T08:33:00.000Z, lang=de) UEFI-Zwang: Microsoft wirft Legacy-BIOS-Unterstützung über Bord
+  - URL: https://www.heise.de/news/Microsoft-wirft-Legacy-BIOS-Unterstuetzung-ueber-Bord-11560829.html
+  - Topics: - | CVEs: - | Kind: notice
+- **[heise Security]** (2026-12-15T07:25:00.000Z, lang=de) FreeBSD 15.2: 10 GBit/s mit Realtek – ohne Zusatzpaket
+  - URL: https://www.heise.de/news/FreeBSD-15-2-ist-da-11560817.html
+  - Topics: - | CVEs: - | Kind: notice
+- **[heise Security]** (2026-12-15T06:50:00.000Z, lang=de) Microsoft verpennt Support-Ende und deinstalliert MS365-App-Updates
+  - URL: https://www.heise.de/news/Microsoft-verpennt-Support-Ende-und-deinstalliert-MS365-App-Updates-11560791.html
+  - Topics: - | CVEs: - | Kind: notice
+- **[heise Security]** (2026-12-15T05:57:00.000Z, lang=de) Microsoft-Lücke: Angreifer dringen bei Atomforschern und NASA ein
+  - URL: https://www.heise.de/news/Microsoft-Luecke-Angreifer-dringen-bei-Atomforschern-und-NASA-ein-11560763.html
+  - Topics: - | CVEs: - | Kind: notice
+- **[Computer Sweden]** (Tue, 15 Dec 2026 04:01:16 +0000, lang=sv) Så säkrar du ditt wifi-nätverk mot AI-hoten
+  - URL: https://computersweden.se/article/4260271/checklista-for-wi-fi-sakerhet-vad-du-bor-tanka-pa-vid-din-nasta-uppgradering.html
+  - Topics: - | CVEs: - | Kind: notice
+- **[Computer Sweden]** (Mon, 14 Dec 2026 14:27:31 +0000, lang=sv) Stort polistillslag mot Tieto-hackarna
+  - URL: https://computersweden.se/article/4260454/stort-polistillslag-mot-tieto-hackarna.html
+  - Topics: ransomware, incident | CVEs: - | Kind: notice
+- **[Computer Sweden]** (Mon, 14 Dec 2026 14:26:24 +0000, lang=sv) Attackerande AI-agenter kan stoppas av – Tetris
+  - URL: https://computersweden.se/article/4260415/attackerande-ai-agenter-kan-stoppas-av-tetris.html
+  - Topics: incident | CVEs: - | Kind: notice
+- **[Computer Sweden]** (Mon, 14 Dec 2026 14:25:08 +0000, lang=sv) Volkswagen ska börja utveckla egna systemkretsar
+  - URL: https://computersweden.se/article/4260436/volkswagen-ska-borja-utveckla-egna-systemkretsar.html
+  - Topics: - | CVEs: - | Kind: notice
+- **[Computer Sweden]** (Mon, 14 Dec 2026 14:24:20 +0000, lang=sv) AI har tredubblat Wikimedia Foundations hårdvarukostnader på ett år
+  - URL: https://computersweden.se/article/4260448/ai-har-tredubblat-wikimedia-foundations-hardvarukostnader-pa-ett-ar.html
+  - Topics: - | CVEs: - | Kind: notice
+- **[digi.no]** (Tue, 15 Dec 2026 08:11:00 +0100, lang=no) Regjeringen:Alle skal være på vei til kvantesikker kryptografi i løpet av 2027
+  - URL: https://www.digi.no/sikkerhet/regjeringen-alle-skal-vaere-pa-vei-til-kvantesikker-kryptografi-i-lopet-av-2027/7194692
+  - Topics: - | CVEs: - | Kind: notice
+- **[digi.no]** (Tue, 15 Dec 2026 10:34:14 +0100, lang=no) 28.000 rammet – dataene skulle vært slettet i september
+  - URL: https://www.digi.no/sikkerhet/data-fra-forskningsradet-pa-avveie/7194769
+  - Topics: - | CVEs: - | Kind: notice
+- **[digi.no]** (Tue, 15 Dec 2026 05:00:00 +0100, lang=no) Sverige har øvd på fiberreparasjon i krise i 21 år – Norge har ikke hatt sin første øvelse
+  - URL: https://www.digi.no/telekom/sverige-har-ovd-pa-fiberreparasjon-i-krig-i-21-ar-norge-har-ikke-hatt-sin-forste-ovelse/7193729
+  - Topics: - | CVEs: - | Kind: notice
+- **[digi.no]** (Tue, 15 Dec 2026 09:32:22 +0100, lang=no) Tidobling i meldinger om dataangrep
+  - URL: https://www.digi.no/sikkerhet/datatilsynet-advarer-tidobling-i-meldinger-om-dataangrep/7194725
+  - Topics: - | CVEs: - | Kind: notice
+- **[digi.no]** (Tue, 15 Dec 2026 06:55:22 +0100, lang=no) Apple utsetter kontroversielle KI-funksjoner på ubestemt tid
+  - URL: https://www.digi.no/kunstig-intelligens/apple-utsetter-kontroversielle-ki-funksjoner-pa-ubestemt-tid/7194683
+  - Topics: - | CVEs: - | Kind: notice
+- **[Version2]** (Tue, 15 Dec 2026 08:03:43 +0100, lang=da) Paradoksalt comeback: Klassisk computerchip vender stærkt tilbage
+  - URL: https://www.version2.dk/artikel/paradoksalt-comeback-klassisk-computerchip-vender-staerkt-tilbage
+  - Topics: - | CVEs: - | Kind: notice
+- **[Version2]** (Mon, 14 Dec 2026 14:00:00 +0100, lang=da) Nye tal afslører: Datacentre vokser i køen til elnettet
+  - URL: https://www.version2.dk/artikel/nye-tal-afsloerer-datacentre-vokser-i-koeen-til-elnettet
+  - Topics: - | CVEs: - | Kind: notice
+- **[Version2]** (Mon, 14 Dec 2026 10:20:00 +0100, lang=da) CPR-systemet ramt af nyt »massivt« angreb: Nyt system kan tage årevis at udvikle
+  - URL: https://www.version2.dk/artikel/cpr-systemet-ramt-af-nyt-massivt-angreb-nyt-system-kan-tage-aarevis-udvikle
+  - Topics: - | CVEs: - | Kind: notice
+- **[Version2]** (Sun, 13 Dec 2026 08:00:00 +0100, lang=da) Sådan opstod panikken om kvantecomputere og vores kryptering
+  - URL: https://www.version2.dk/artikel/saadan-opstod-panikken-om-kvantecomputere-og-vores-kryptering
+  - Topics: - | CVEs: - | Kind: notice
+- **[NCSC-NL Security Advisories]** (Tue, 15 Dec 2026 10:11:49 +0000, lang=nl) NCSC-2026-0567 [1.00] [M/H] Kwetsbaarheden verholpen in HPE Networking Fabric Composer
+  - URL: https://advisories.ncsc.nl/advisory?id=NCSC-2026-0567
+  - Topics: - | CVEs: - | Kind: notice
+- **[NCSC-NL Security Advisories]** (Mon, 14 Dec 2026 08:32:20 +0000, lang=nl) NCSC-2026-0566 [1.00] [M/H] Kwetsbaarheden verholpen in Citrix NetScaler Console en NetScaler Console Agent
+  - URL: https://advisories.ncsc.nl/advisory?id=NCSC-2026-0566
+  - Topics: vulnerability | CVEs: CVE-2026-141122 | Kind: vuln-advisory
+- **[NCSC-FI news (FI/EN mixed feed)]** (Tue, 15 Dec 2026 05:00:06 +0200, lang=fi) Britannia syyttää Venäjää energia-alaan kohdistuneesta kyber­hyökkäyksestä
+  - URL: https://yle.fi/a/74-20262216
+  - Topics: critical-infra | CVEs: - | Kind: notice
+- **[NCSC-FI news (FI/EN mixed feed)]** (Tue, 15 Dec 2026 05:00:07 +0200, lang=fi) Agentic offensive framework used in software supply chain attack affecting hundreds
+  - URL: https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds
+  - Topics: supply-chain, incident | CVEs: - | Kind: update
+- **[NCSC-FI news (FI/EN mixed feed)]** (Tue, 15 Dec 2026 05:00:08 +0200, lang=fi) Seven-day secret mission saved Britain’s refrigerators
+  - URL: https://www.pandasecurity.com/en/mediacenter/secret-mission-saved-britains-refrigerators
+  - Topics: vulnerability, incident | CVEs: - | Kind: notice
+- **[NCSC-FI news (FI/EN mixed feed)]** (Tue, 15 Dec 2026 05:00:09 +0200, lang=fi) The cloud’s External layer: how pentesters cross the first trust boundary
+  - URL: https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280
+  - Topics: critical-infra, data-breach | CVEs: - | Kind: notice
+- **[NCSC-FI news (FI/EN mixed feed)]** (Tue, 15 Dec 2026 05:00:10 +0200, lang=fi) Ruohon­juuren ja Suomalaisen kirja­kaupan asiakas­tietoja vuoti ulko­puolisille
+  - URL: https://www.hs.fi/suomi/art-2000012479530.html
+  - Topics: - | CVEs: - | Kind: notice
+- **[GovCERT.bg]** (Sun, 13 Dec 2026 17:12:19 +0000, lang=bg) Установени Ransomware атаки, чрез критичната уязвимост CVE-2026-142748 (NemesIIS)
+  - URL: https://www.govcert.bg/warnings/nemesiis-ransomware-attacks
+  - Topics: ransomware, vulnerability | CVEs: CVE-2026-142748 | Kind: vuln-advisory
+- **[NKI hírek]** (Tue, 15 Dec 2026 12:17:52 +0100, lang=hu) Mesterséges intelligencia gyorsíthatja a NemesIIS sérülékenység kihasználását
+  - URL: https://nki.gov.hu/it-biztonsag/hirek/mesterseges-intelligencia-gyorsithatja-a-nemesiis-serulekenyseg-kihasznalasat
+  - Topics: vulnerability, incident | CVEs: CVE-2026-142748 | Kind: vuln-advisory
+
+## What this does not tell you (read before sharing)
+- No private forums, Telegram, closed groups, or paywalled intel without lawful manual access.
+- No attribution, severity, or victim impact verdict without corroboration.
+- Machine translation of titles/summaries can be wrong; verify key items in the original language.
+- For RU/ZH and some markets marked basic: state **blind spots** explicitly rather than guessing.
+
+## Analyst notes
+Fill `analyst_notes.md` (generated next to this file) after review. Do **not** publish automated output as final analysis.

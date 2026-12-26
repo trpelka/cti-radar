@@ -1,0 +1,6 @@
+[project]
+name = "osint-cti-toolkit"
+version = "0.1.0"
+description = "Curated, live-checkable catalog of free, safe OSINT/CTI sources and searchers"
+requires-python = ">=3.10"
+dependencies = []

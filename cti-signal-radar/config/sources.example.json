@@ -1,0 +1,762 @@
+{
+  "_note": "Curated 2026-12-12: tested fetch+parse with browser-like UA+retries. Verified RSS/Atom added where parsed>0; gaps remain manual-only.",
+  "groups": [
+    {
+      "id": "en",
+      "name": "English (global / EU / research / press)",
+      "languages": [
+        "en"
+      ],
+      "sources": [
+        {
+          "id": "cert-eu-advisories",
+          "name": "CERT-EU Security Advisories",
+          "country": "EU",
+          "lang": "en",
+          "url": "https://cert.europa.eu/publications/security-advisories-rss",
+          "role": "EU institutions CERT advisories",
+          "verified": true,
+          "note": "Verified 2026-12-11."
+        },
+        {
+          "id": "cisa-kev-ref",
+          "name": "CISA KEV (web, no stable RSS)",
+          "country": "US",
+          "lang": "en",
+          "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+          "role": "KEV reference (manual)",
+          "verified": false,
+          "note": "No stable RSS in tests; use web/JSON workflow manually."
+        },
+        {
+          "id": "cyber-gc-alerts",
+          "name": "Canadian Centre for Cyber Security — Alerts",
+          "country": "CA",
+          "lang": "en",
+          "url": "https://cyber.gc.ca/webservice/en/rss/alerts",
+          "role": "national CERT/agency alerts",
+          "verified": true,
+          "note": "Verified 2026-12-12 (parsed)."
+        },
+        {
+          "id": "cyber-gc-news",
+          "name": "Canadian Centre for Cyber Security — News",
+          "country": "CA",
+          "lang": "en",
+          "url": "https://cyber.gc.ca/webservice/en/rss/news",
+          "role": "national CERT/agency news",
+          "verified": true,
+          "note": "Verified 2026-12-12 (parsed)."
+        },
+        {
+          "id": "the-record",
+          "name": "The Record",
+          "country": "US",
+          "lang": "en",
+          "url": "https://therecord.media/feed",
+          "role": "cyber news (press)",
+          "verified": true
+        },
+        {
+          "id": "bleepingcomputer",
+          "name": "BleepingComputer",
+          "country": "US",
+          "lang": "en",
+          "url": "https://www.bleepingcomputer.com/feed/",
+          "role": "security news (press)",
+          "verified": true,
+          "note": "Leads; corroborate primaries."
+        },
+        {
+          "id": "securelist",
+          "name": "Securelist (Kaspersky)",
+          "country": "Global",
+          "lang": "en",
+          "url": "https://securelist.com/feed/",
+          "role": "research (vendor)",
+          "verified": true,
+          "note": "Vendor bias; corroborate attribution."
+        },
+        {
+          "id": "unit42",
+          "name": "Palo Alto Unit 42",
+          "country": "US",
+          "lang": "en",
+          "url": "https://unit42.paloaltonetworks.com/feed/",
+          "role": "research",
+          "verified": true
+        },
+        {
+          "id": "ms-security-blog",
+          "name": "Microsoft Security Blog",
+          "country": "US",
+          "lang": "en",
+          "url": "https://www.microsoft.com/en-us/security/blog/feed/",
+          "role": "vendor research",
+          "verified": true
+        },
+        {
+          "id": "bitdefender-labs",
+          "name": "Bitdefender Labs",
+          "country": "RO/EU",
+          "lang": "en",
+          "url": "https://www.bitdefender.com/blog/api/rss/labs/",
+          "role": "research",
+          "verified": true
+        },
+        {
+          "id": "recorded-future",
+          "name": "Recorded Future (blog)",
+          "country": "US",
+          "lang": "en",
+          "url": "https://www.recordedfuture.com/feed/",
+          "role": "threat intel (mixed access)",
+          "verified": true
+        },
+        {
+          "id": "jpcert-en",
+          "name": "JPCERT/CC (English blog)",
+          "country": "JP",
+          "lang": "en",
+          "url": "https://blogs.jpcert.or.jp/en/atom.xml",
+          "role": "national CERT blog",
+          "verified": true
+        },
+        {
+          "id": "cert-at-en",
+          "name": "CERT.at (English blog)",
+          "country": "AT",
+          "lang": "en",
+          "url": "https://cert.at/cert-at.en.blog.rss_2.0.xml",
+          "role": "national CERT blog",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "pl",
+      "name": "Polish (PL)",
+      "languages": [
+        "pl"
+      ],
+      "sources": [
+        {
+          "id": "cert-pl",
+          "name": "CERT Polska (NASK)",
+          "country": "PL",
+          "lang": "pl",
+          "url": "https://cert.pl/feed/",
+          "role": "national CERT",
+          "verified": true
+        },
+        {
+          "id": "sekurak",
+          "name": "Sekurak",
+          "country": "PL",
+          "lang": "pl",
+          "url": "https://sekurak.pl/feed/",
+          "role": "security news/research (press)",
+          "verified": true
+        },
+        {
+          "id": "niebezpiecznik",
+          "name": "Niebezpiecznik",
+          "country": "PL",
+          "lang": "pl",
+          "url": "https://niebezpiecznik.pl/feed/",
+          "role": "security news (press)",
+          "verified": true
+        },
+        {
+          "id": "zaufana3s",
+          "name": "Zaufana Trzecia Strona",
+          "country": "PL",
+          "lang": "pl",
+          "url": "https://zaufanatrzeciastrona.pl/feed/",
+          "role": "security news/commentary (press)",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "fr",
+      "name": "French (FR)",
+      "languages": [
+        "fr"
+      ],
+      "sources": [
+        {
+          "id": "cert-fr",
+          "name": "CERT-FR (ANSSI)",
+          "country": "FR",
+          "lang": "fr",
+          "url": "https://www.cert.ssi.gouv.fr/feed/",
+          "role": "national CERT",
+          "verified": true
+        },
+        {
+          "id": "cert-fr-avis",
+          "name": "CERT-FR Avis",
+          "country": "FR",
+          "lang": "fr",
+          "url": "https://www.cert.ssi.gouv.fr/avis/feed/",
+          "role": "national CERT alerts",
+          "verified": true
+        },
+        {
+          "id": "cert-fr-cti",
+          "name": "CERT-FR CTI/menaces",
+          "country": "FR",
+          "lang": "fr",
+          "url": "https://www.cert.ssi.gouv.fr/cti/feed/",
+          "role": "national CERT threat reports",
+          "verified": true
+        },
+        {
+          "id": "cert-fr-ioc",
+          "name": "CERT-FR IOC",
+          "country": "FR",
+          "lang": "fr",
+          "url": "https://www.cert.ssi.gouv.fr/ioc/feed/",
+          "role": "national CERT IOC",
+          "verified": true
+        },
+        {
+          "id": "sekoia-blog",
+          "name": "Sekoia.io blog",
+          "country": "FR/EU",
+          "lang": "en",
+          "url": "https://blog.sekoia.io/feed/",
+          "role": "CTI research",
+          "verified": true
+        },
+        {
+          "id": "zataz",
+          "name": "ZATAZ",
+          "country": "FR",
+          "lang": "fr",
+          "url": "https://www.zataz.com/feed/",
+          "role": "cybercrime news (press)",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "it",
+      "name": "Italian (IT)",
+      "languages": [
+        "it"
+      ],
+      "sources": [
+        {
+          "id": "csirt-italia",
+          "name": "CSIRT Italia (ACN)",
+          "country": "IT",
+          "lang": "it",
+          "url": "https://www.acn.gov.it/portale/feedrss/-/journal/rss/20119/723192",
+          "role": "national CSIRT",
+          "verified": true
+        },
+        {
+          "id": "cert-agid",
+          "name": "CERT-AGID",
+          "country": "IT",
+          "lang": "it",
+          "url": "https://cert-agid.gov.it/feed/",
+          "role": "public sector CERT (weekly summaries)",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "pt",
+      "name": "Portuguese (PT — Portugal, BR — Brazil)",
+      "languages": [
+        "pt"
+      ],
+      "sources": [
+        {
+          "id": "cert-pt-alertas",
+          "name": "CNCS/CERT.PT — Alertas de Segurança",
+          "country": "PT",
+          "lang": "pt",
+          "url": "https://www.cncs.gov.pt/docs/alertas-seguranca/feed-rss/index.xml",
+          "role": "national CERT alerts (PT)",
+          "verified": true
+        },
+        {
+          "id": "cert-pt-noticias",
+          "name": "CNCS/CERT.PT — Notícias",
+          "country": "PT",
+          "lang": "pt",
+          "url": "https://www.cncs.gov.pt/docs/noticias/feed-rss/index.xml",
+          "role": "national CERT news (PT)",
+          "verified": true
+        },
+        {
+          "id": "certbr-news",
+          "name": "CERT.br — Novidades (news/guidance)",
+          "country": "BR",
+          "lang": "pt",
+          "url": "https://www.cert.br/rss/certbr-rss.xml",
+          "role": "national CERT news (BR)",
+          "verified": true,
+          "note": "Verified 2026-12-11 (parsed)."
+        }
+      ],
+      "note": "CTIR Gov (BR government) site has no verified public RSS in quick tests; monitor https://www.gov.br/ctir manually."
+    },
+    {
+      "id": "es",
+      "name": "Spanish (ES)",
+      "languages": [
+        "es"
+      ],
+      "sources": [
+        {
+          "id": "incibe-avisos",
+          "name": "INCIBE-CERT Avisos",
+          "country": "ES",
+          "lang": "es",
+          "url": "https://www.incibe.es/incibe-cert/alerta-temprana/avisos/feed",
+          "role": "national CERT early warning",
+          "verified": true
+        },
+        {
+          "id": "incibe-vulns",
+          "name": "INCIBE-CERT Vulnerabilidades (ES feed)",
+          "country": "ES",
+          "lang": "es",
+          "url": "https://www.incibe.es/feed/vulnerabilities",
+          "role": "vulnerability feed",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "de",
+      "name": "German (DE)",
+      "languages": [
+        "de"
+      ],
+      "sources": [
+        {
+          "id": "certbund-advisories",
+          "name": "CERT-Bund (BSI) Security Advisories (WID)",
+          "country": "DE",
+          "lang": "de",
+          "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
+          "role": "national CERT advisories",
+          "verified": true
+        },
+        {
+          "id": "buergercert",
+          "name": "BSI Bürger-CERT notices",
+          "country": "DE",
+          "lang": "de",
+          "url": "https://wid.cert-bund.de/content/public/buergercert/rss",
+          "role": "technical notices",
+          "verified": true
+        },
+        {
+          "id": "heise-security",
+          "name": "heise Security",
+          "country": "DE",
+          "lang": "de",
+          "url": "https://www.heise.de/security/rss/news-atom.xml",
+          "role": "tech press (press)",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "sv",
+      "name": "Swedish (SV)",
+      "languages": [
+        "sv"
+      ],
+      "sources": [
+        {
+          "id": "cert-se-atom",
+          "name": "CERT-SE (Atom)",
+          "country": "SE",
+          "lang": "sv",
+          "url": "https://www.cert.se/feed/atom.xml",
+          "role": "national CERT",
+          "verified": true
+        },
+        {
+          "id": "computer-sweden",
+          "name": "Computer Sweden",
+          "country": "SE",
+          "lang": "sv",
+          "url": "https://computersweden.idg.se/rss",
+          "role": "tech press (press)",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "no",
+      "name": "Norwegian (NO)",
+      "languages": [
+        "no"
+      ],
+      "sources": [
+        {
+          "id": "nsm-nyheter",
+          "name": "NSM — Nyheter",
+          "country": "NO",
+          "lang": "no",
+          "url": "https://nsm.no/rss/nyheter-fra-nsm/",
+          "role": "national security authority news",
+          "verified": true
+        },
+        {
+          "id": "digi-no",
+          "name": "digi.no",
+          "country": "NO",
+          "lang": "no",
+          "url": "https://www.digi.no/rss",
+          "role": "tech press (press)",
+          "verified": true
+        },
+        {
+          "id": "kraftcert-manual",
+          "name": "KraftCERT (manual — no RSS found)",
+          "country": "NO",
+          "lang": "no",
+          "url": "https://www.kraftcert.no/nyheter/",
+          "role": "sector CERT (manual)",
+          "verified": false,
+          "note": "No stable RSS in tests (2026-12-11); monitor manually."
+        }
+      ]
+    },
+    {
+      "id": "da",
+      "name": "Danish (DA)",
+      "languages": [
+        "da"
+      ],
+      "sources": [
+        {
+          "id": "samsik-feed",
+          "name": "SAMSIK (Styrelsen for Samfundssikkerhed)",
+          "country": "DK",
+          "lang": "da",
+          "url": "https://samsik.dk/feed/",
+          "role": "national cybersecurity authority",
+          "verified": true
+        },
+        {
+          "id": "version2",
+          "name": "Version2",
+          "country": "DK",
+          "lang": "da",
+          "url": "https://www.version2.dk/rss",
+          "role": "tech press (press)",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "nl",
+      "name": "Dutch (NL)",
+      "languages": [
+        "nl"
+      ],
+      "sources": [
+        {
+          "id": "ncsc-nl-advisories",
+          "name": "NCSC-NL Security Advisories",
+          "country": "NL",
+          "lang": "nl",
+          "url": "https://advisories.ncsc.nl/rss/advisories",
+          "role": "national CERT advisories",
+          "verified": true
+        },
+        {
+          "id": "ncsc-nl-nieuws",
+          "name": "NCSC-NL Nieuws",
+          "country": "NL",
+          "lang": "nl",
+          "url": "https://feeds.ncsc.nl/nieuws.rss",
+          "role": "national CERT news",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "ro",
+      "name": "Romanian (RO)",
+      "languages": [
+        "ro"
+      ],
+      "sources": [
+        {
+          "id": "dnsc-feed",
+          "name": "DNSC",
+          "country": "RO",
+          "lang": "ro",
+          "url": "https://dnsc.ro/feed",
+          "role": "national cybersecurity directorate",
+          "verified": true
+        },
+        {
+          "id": "bitdefender-labs-en",
+          "name": "Bitdefender Labs (EN, Romanian roots)",
+          "country": "RO/EU",
+          "lang": "en",
+          "url": "https://www.bitdefender.com/blog/api/rss/labs/",
+          "role": "research",
+          "verified": true,
+          "note": "English research; complements RO-language DNSC."
+        }
+      ]
+    },
+    {
+      "id": "fi",
+      "name": "Finnish/English (FI)",
+      "languages": [
+        "en",
+        "fi"
+      ],
+      "sources": [
+        {
+          "id": "ncsc-fi-en",
+          "name": "NCSC-FI (English feed)",
+          "country": "FI",
+          "lang": "en",
+          "url": "https://kyberturvallisuuskeskus.fi/feed/rss/en",
+          "role": "national authority",
+          "verified": true
+        },
+        {
+          "id": "ncsc-fi-news",
+          "name": "NCSC-FI news (FI/EN mixed feed)",
+          "country": "FI",
+          "lang": "fi",
+          "url": "https://www.kyberturvallisuuskeskus.fi/sites/default/files/rss/news.xml",
+          "role": "national authority news",
+          "verified": true,
+          "note": "Verified 2026-12-12 (parsed)."
+        }
+      ]
+    },
+    {
+      "id": "bg",
+      "name": "Bulgarian (BG)",
+      "languages": [
+        "bg"
+      ],
+      "sources": [
+        {
+          "id": "govcert-bg-feed",
+          "name": "GovCERT.bg",
+          "country": "BG",
+          "lang": "bg",
+          "url": "https://www.govcert.bg/feed/",
+          "role": "government CERT",
+          "verified": true,
+          "note": "Verified 2026-12-11 (parsed)."
+        },
+        {
+          "id": "govcert-bg-en-feed",
+          "name": "GovCERT.bg (EN feed)",
+          "country": "BG",
+          "lang": "en",
+          "url": "https://www.govcert.bg/en/feed/",
+          "role": "government CERT (EN summaries)",
+          "verified": true,
+          "note": "Verified 2026-12-12 (HTTP 200, parsed 10). Complements BG feed."
+        }
+      ],
+      "note": "GovCERT.bg BG+EN feeds verified. cert.bg feeds parsed 0 in tests; no other verified BG RSS found."
+    },
+    {
+      "id": "hu",
+      "name": "Hungarian (HU)",
+      "languages": [
+        "hu"
+      ],
+      "sources": [
+        {
+          "id": "nki-hirek",
+          "name": "NKI hírek",
+          "country": "HU",
+          "lang": "hu",
+          "url": "https://nki.gov.hu/feed/hirek/",
+          "role": "national authority news",
+          "verified": true
+        },
+        {
+          "id": "nki-riasztasok",
+          "name": "NKI riasztások",
+          "country": "HU",
+          "lang": "hu",
+          "url": "https://nki.gov.hu/feed/riasztasok/",
+          "role": "national authority alerts",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "ru",
+      "name": "Russian (RU) — bias/corroboration required",
+      "languages": [
+        "ru"
+      ],
+      "sources": [
+        {
+          "id": "securelist-en",
+          "name": "Securelist (Kaspersky, EN/RU context)",
+          "country": "Global",
+          "lang": "en",
+          "url": "https://securelist.com/feed/",
+          "role": "research (vendor)",
+          "verified": true,
+          "note": "Vendor; use for TTPs but corroborate attribution."
+        },
+        {
+          "id": "habr-infosec",
+          "name": "Habr Infosecurity (RU)",
+          "country": "RU",
+          "lang": "ru",
+          "url": "https://habr.com/ru/rss/hub/infosecurity/all/?fl=ru",
+          "role": "community/articles (mixed)",
+          "verified": true,
+          "note": "Leads; verify claims."
+        }
+      ],
+      "note": "RU official (BDU FSTEC, NKTsKI) often geo/TLS/RSS issues → MANUAL watchlist only. Add BI.ZONE/PT ESC/F6 only if verified RSS found later."
+    },
+    {
+      "id": "zh",
+      "name": "Chinese (ZH) — bias/corroboration required",
+      "languages": [
+        "zh"
+      ],
+      "sources": [
+        {
+          "id": "hkcert-en",
+          "name": "HKCERT Security Bulletins (EN)",
+          "country": "HK",
+          "lang": "en",
+          "url": "https://hkcert.org/getrss/security-bulletin",
+          "role": "regional CERT",
+          "verified": true
+        },
+        {
+          "id": "ithome-tw",
+          "name": "iThome (TW, general RSS)",
+          "country": "TW",
+          "lang": "zh",
+          "url": "https://www.ithome.com.tw/rss",
+          "role": "tech press (press)",
+          "verified": true,
+          "note": "Filter security manually; early signal only."
+        }
+      ],
+      "note": "CNCERT/CNVD/CVERC/TWCERT/QiAnXin: no reliable simple RSS verified in tests → MANUAL watchlists. Use EN mirrors where useful."
+    },
+    {
+      "id": "sk",
+      "name": "Slovak (SK)",
+      "languages": [
+        "sk"
+      ],
+      "sources": [
+        {
+          "id": "sk-cert-rss",
+          "name": "SK-CERT (RSS, index feed)",
+          "country": "SK",
+          "lang": "sk",
+          "url": "https://www.sk-cert.sk/index.html%3Ffeed=rss",
+          "role": "national CERT news/alerts (mixed)",
+          "verified": true,
+          "note": "Verified 2026-12-12: HTTP 200, parsed 10 items (titles may have encoding artifacts in some views, but feed/items present)."
+        }
+      ]
+    },
+    {
+      "id": "lt",
+      "name": "Lithuanian (LT)",
+      "languages": [
+        "lt"
+      ],
+      "sources": [
+        {
+          "id": "nksc-lt-news-rss",
+          "name": "NKSC (Lithuania) - news RSS (LT)",
+          "country": "LT",
+          "lang": "lt",
+          "url": "https://nksc.lrv.lt/lt/naujienos/rss/",
+          "role": "national cyber security centre news",
+          "verified": true,
+          "note": "Verified 2026-12-12 (HTTP 200, parsed 30). Official NKSC/LRV news RSS."
+        },
+        {
+          "id": "nksc-lt-manual",
+          "name": "NKSC website (manual supplement)",
+          "country": "LT",
+          "lang": "lt",
+          "url": "https://www.nksc.lt/",
+          "role": "national CERT (manual supplement)",
+          "verified": false,
+          "note": "Main nksc.lt feed endpoints blocked/403 in tests; use LRV RSS for automation and site for details."
+        }
+      ]
+    }
+  ],
+  "manual_watchlists": [
+    {
+      "languages": [
+        "es"
+      ],
+      "note": "CCN-CERT feeds returned 403 in tests (even with browser UA). Monitor https://www.ccn-cert.cni.es/ manually; use INCIBE as primary ES source here."
+    },
+    {
+      "languages": [
+        "da"
+      ],
+      "note": "SAMSIK feed verified, but full threat assessments may be PDFs/pages on samsik.dk — check site for reports."
+    },
+    {
+      "languages": [
+        "no"
+      ],
+      "note": "KraftCERT has no stable RSS (tested 2026-12-11: rss.xml/feed.xml/atom variants 404). Monitor https://www.kraftcert.no/nyheter/ manually. NSM Nyheter verified."
+    },
+    {
+      "languages": [
+        "pt"
+      ],
+      "note": "CERT.br (Novidades RSS) added and verified 2026-12-11. CTIR Gov has no verified public RSS in tests — monitor https://www.gov.br/ctir manually."
+    },
+    {
+      "languages": [
+        "ru"
+      ],
+      "note": "BDU FSTEC, NKTsKI: geo/TLS/RSS barriers → manual only. Use Securelist, Habr, BI.ZONE/PT ESC/F6 blogs if RSS verified later (treat vendor attribution carefully)."
+    },
+    {
+      "languages": [
+        "zh"
+      ],
+      "note": "CNCERT/CNVD/CVERC/TWCERT/QiAnXin: no reliable simple RSS verified; manual monitoring of official sites + HKCERT EN + iThome."
+    },
+    {
+      "languages": [
+        "en"
+      ],
+      "note": "CISA KEV no RSS (web/JSON). Other vendor blogs rechecked periodically; some may block in certain environments."
+    },
+    {
+      "languages": [
+        "lt"
+      ],
+      "note": "NKSC LRV news RSS verified (https://nksc.lrv.lt/lt/naujienos/rss/). Main nksc.lt feed endpoints returned 403 in tests; use website manually for extra context."
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "_note": "CEE + regional pick for ‘8 countries’: PL, CZ, SK, HU, RO, SI, BG, LT (DE referenced via manual note only here). Feeds verified by fetch attempts 2026-12-10 where marked. HU alert feed was unreachable in that probe (timeout) — excluded from auto-run; use manual watchlist. RU: add only lawful verified feeds you control (none added).",
+  "groups": [
+    {
+      "id": "pl",
+      "name": "Poland (PL)",
+      "languages": [
+        "pl",
+        "en"
+      ],
+      "sources": [
+        {
+          "id": "cert-pl",
+          "name": "CERT Polska (NASK)",
+          "country": "PL",
+          "lang": "pl",
+          "url": "https://cert.pl/feed/",
+          "role": "national CERT",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "cz",
+      "name": "Czechia (CZ)",
+      "languages": [
+        "cs"
+      ],
+      "sources": [
+        {
+          "id": "csirt-cz-aktualne",
+          "name": "CSIRT.CZ — Aktuálně z bezpečnosti",
+          "country": "CZ",
+          "lang": "cs",
+          "url": "https://csirt.cz/cs/kyberbezpecnost/aktualne-z-bezpecnosti/feed/",
+          "role": "national CSIRT (CZ.NIC)",
+          "verified": true,
+          "note": "Fetched 200 via project fetcher 2026-12-10."
+        },
+        {
+          "id": "csirt-cz-novinky",
+          "name": "CSIRT.CZ — novinky",
+          "country": "CZ",
+          "lang": "cs",
+          "url": "https://csirt.cz/cs/o-nas/novinky/feed/",
+          "role": "national CSIRT news",
+          "verified": true,
+          "note": "Fetched 200 via project fetcher 2026-12-10."
+        }
+      ]
+    },
+    {
+      "id": "sk",
+      "name": "Slovakia (SK)",
+      "languages": [
+        "sk"
+      ],
+      "sources": [
+        {
+          "id": "sk-cert-rss",
+          "name": "SK-CERT (RSS)",
+          "country": "SK",
+          "lang": "sk",
+          "url": "https://www.sk-cert.sk/index.html%3Ffeed=rss",
+          "role": "national CERT news/alerts (mixed)",
+          "verified": true,
+          "note": "Verified 2026-12-12 (HTTP 200, parsed 10). Titles may show encoding artifacts in some views."
+        }
+      ]
+    },
+    {
+      "id": "hu",
+      "name": "Hungary (HU)",
+      "languages": [
+        "hu"
+      ],
+      "sources": [
+        {
+          "id": "nki-hirek",
+          "name": "NKI / NCSC-HU — IT biztonsági hírek (news)",
+          "country": "HU",
+          "lang": "hu",
+          "url": "https://nki.gov.hu/feed/hirek/",
+          "role": "national cyber authority news",
+          "verified": true,
+          "note": "Verified fetch+parse (20 items) 2026-12-11."
+        },
+        {
+          "id": "nki-riasztasok",
+          "name": "NKI / NCSC-HU — Riasztások (alerts)",
+          "country": "HU",
+          "lang": "hu",
+          "url": "https://nki.gov.hu/feed/riasztasok/",
+          "role": "national cyber authority alerts",
+          "verified": true,
+          "note": "Verified fetch+parse (20 items) 2026-12-11."
+        }
+      ]
+    },
+    {
+      "id": "ro",
+      "name": "Romania (RO)",
+      "languages": [
+        "ro"
+      ],
+      "sources": [
+        {
+          "id": "cert-ro-dnsc",
+          "name": "DNSC/CERT-RO blog/feed (WordPress)",
+          "country": "RO",
+          "lang": "ro",
+          "url": "https://dnsc.ro/feed",
+          "role": "national authority",
+          "verified": true,
+          "note": "Fetched 200 via project fetcher 2026-12-10."
+        }
+      ]
+    },
+    {
+      "id": "si",
+      "name": "Slovenia (SI)",
+      "languages": [
+        "en",
+        "sl"
+      ],
+      "sources": [
+        {
+          "id": "si-cert-main",
+          "name": "SI-CERT main feed",
+          "country": "SI",
+          "lang": "sl",
+          "url": "https://www.cert.si/feed/",
+          "role": "national CERT",
+          "verified": true,
+          "note": "Verified fetch+parse (10 items) 2026-12-11."
+        },
+        {
+          "id": "si-cert-en-news",
+          "name": "SI-CERT news (English category feed)",
+          "country": "SI",
+          "lang": "en",
+          "url": "https://cert.si/en/category/news/feed/",
+          "role": "national CERT",
+          "verified": true,
+          "note": "Also verified (10 items) 2026-12-11."
+        }
+      ]
+    },
+    {
+      "id": "bg",
+      "name": "Bulgaria (BG)",
+      "languages": [
+        "bg"
+      ],
+      "sources": [
+        {
+          "id": "govcert-bg-feed",
+          "name": "GovCERT.bg (CERT Bulgaria) RSS",
+          "country": "BG",
+          "lang": "bg",
+          "url": "https://www.govcert.bg/feed/",
+          "role": "government CERT",
+          "verified": true,
+          "note": "Verified fetch+parse (10 items) 2026-12-11; no second verified RSS found in quick tests (cert.bg parsed 0)."
+        },
+        {
+          "id": "govcert-bg-en-feed",
+          "name": "GovCERT.bg (EN feed)",
+          "country": "BG",
+          "lang": "en",
+          "url": "https://www.govcert.bg/en/feed/",
+          "role": "government CERT (EN summaries)",
+          "verified": true,
+          "note": "Verified 2026-12-12 (HTTP 200, parsed 10). Complements BG feed."
+        }
+      ]
+    },
+    {
+      "id": "lt",
+      "name": "Lithuania (LT)",
+      "languages": [
+        "lt"
+      ],
+      "sources": [
+        {
+          "id": "nksc-lt-news-rss",
+          "name": "NKSC (Lithuania) - news RSS (LT)",
+          "country": "LT",
+          "lang": "lt",
+          "url": "https://nksc.lrv.lt/lt/naujienos/rss/",
+          "role": "national cyber security centre news",
+          "verified": true,
+          "note": "Verified 2026-12-12 (HTTP 200, parsed 30). Official NKSC/LRV news RSS."
+        },
+        {
+          "id": "nksc-lt-manual",
+          "name": "NKSC website (manual supplement)",
+          "country": "LT",
+          "lang": "lt",
+          "url": "https://www.nksc.lt/",
+          "role": "national CERT (manual supplement)",
+          "verified": false,
+          "note": "Main nksc.lt feed endpoints blocked/403 in tests; use LRV RSS for automation and site for details."
+        }
+      ]
+    }
+  ],
+  "manual_watchlists": [
+    {
+      "languages": [
+        "hu"
+      ],
+      "note": "Hungary: NKI https://nki.gov.hu/ has alert feeds listed (riasztasok) but probes timed out from this machine; verify https://nki.gov.hu/feed/riasztasok/ and https://nki.gov.hu/feed/hirek/ reachability and add if stable."
+    },
+    {
+      "languages": [
+        "ru"
+      ],
+      "note": "Russia (8th in your list request): add only lawful, verified official/trusted feeds you control (e.g. national CERT if publishes RSS you verified). Do not guess. State narrative/translation risk in analyst notes."
+    },
+    {
+      "languages": [
+        "de"
+      ],
+      "note": "Germany often included in CEE briefings: use the main sources config (CERT-Bund WID, Bürger-CERT) from sources.example.json if you want DE alongside this set."
+    }
+  ]
+}

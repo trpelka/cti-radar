@@ -1,0 +1,8 @@
+[project]
+name = "deepweb-free-radar"
+version = "0.1.0"
+description = "Free-only, evidence-first multilingual collector for public dark/deep-web reporting and related official feeds"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool unittest]

@@ -1,0 +1,130 @@
+{
+  "run": "2026-12-22T1200Z",
+  "days": 30,
+  "sources": 20,
+  "ok": 20,
+  "fail": 0,
+  "items": 320,
+  "relevant": 10,
+  "new": 3,
+  "changed": 0,
+  "claim_apis": 2,
+  "claim_api_ok": 2,
+  "claims": 227,
+  "claims_new": 0,
+  "groups": 772,
+  "results": {
+    "socradar": {
+      "status": 200,
+      "detail": "",
+      "items": 10
+    },
+    "darkwebinformer": {
+      "status": 200,
+      "detail": "",
+      "items": 15
+    },
+    "darkwebinformer-cybercrime": {
+      "status": 200,
+      "detail": "",
+      "items": 15
+    },
+    "recordedfuture": {
+      "status": 200,
+      "detail": "",
+      "items": 50
+    },
+    "cyble": {
+      "status": 200,
+      "detail": "",
+      "items": 6
+    },
+    "kaspersky-ru": {
+      "status": 200,
+      "detail": "",
+      "items": 10
+    },
+    "securelist": {
+      "status": 200,
+      "detail": "",
+      "items": 10
+    },
+    "talos": {
+      "status": 200,
+      "detail": "",
+      "items": 15
+    },
+    "unit42": {
+      "status": 200,
+      "detail": "",
+      "items": 15
+    },
+    "cert-pl": {
+      "status": 200,
+      "detail": "",
+      "items": 100
+    },
+    "cert-fr": {
+      "status": 200,
+      "detail": "",
+      "items": 40
+    },
+    "ncsc-nl": {
+      "status": 200,
+      "detail": "",
+      "items": 25
+    },
+    "nukib-cz": {
+      "status": 200,
+      "detail": "",
+      "items": 15
+    },
+    "cert-lv": {
+      "status": 200,
+      "detail": "",
+      "items": 20
+    },
+    "ncsc-uk": {
+      "status": 200,
+      "detail": "",
+      "items": 20
+    },
+    "incibe-es": {
+      "status": 200,
+      "detail": "",
+      "items": 10
+    },
+    "therecord": {
+      "status": 200,
+      "detail": "",
+      "items": 5
+    },
+    "bleepingcomputer": {
+      "status": 200,
+      "detail": "",
+      "items": 15
+    },
+    "darkreading": {
+      "status": 200,
+      "detail": "",
+      "items": 50
+    },
+    "thehackernews": {
+      "status": 200,
+      "detail": "",
+      "items": 50
+    }
+  },
+  "claim_results": {
+    "ransomware-live": {
+      "status": 200,
+      "detail": "",
+      "records": 100
+    },
+    "ransomlook": {
+      "status": 200,
+      "detail": "",
+      "records": 127
+    }
+  }
+}
